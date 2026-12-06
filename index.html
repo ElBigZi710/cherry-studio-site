@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherry Studio Landing</title>
+<meta name="description" content="Ensaios fotográficos hiper-realistas criados por IA a partir das suas fotos. 100% online, em até 72 horas. Você só paga pelas fotos que amar.">
+<meta name="theme-color" content="#350021">
+<meta property="og:title" content="Cherry Studio · Seu próximo ensaio começa de casa">
+<meta property="og:description" content="Comece com um sinal e pague só pelas fotos que amar. Ensaios por IA em até 72 horas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: sensual, editorial, confiante; poucas cores, muito ar
+   IDEA a galeria privada / folha de contato onde a cliente marca as fotos que quer, que é o próprio produto Seleção
+   PICTURE folha de contato interativa com 12 fotos, as escolhidas com coração e o total em reais somando ao vivo
+   COLOUR vinho #350021 como campo dominante, rosa vivo #F50098 como acento, rosa claro #F8C3D0 de apoio, branco
+   TYPE Libre Bodoni nos títulos, Inter no texto (manual de marca V1)
+   LAYOUT laptop: título e CTAs à esquerda, folha de contato larga à direita; celular: título, folha, botões; WhatsApp fixo no canto */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0010);--ink:light-dark(#2a0019,#fbe9ef);--soft:light-dark(#fdf0f4,#26001a);--line:light-dark(#f1d3dd,#4a1236);--mut:light-dark(#6e4a5c,#d9b5c4);--pink:#F50098;--wine:#350021;--blush:#F8C3D0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Bodoni",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.4vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.note{background:var(--pink);color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:20;background:var(--wine);color:#fff;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Libre Bodoni",serif;font-size:22px;font-weight:700;text-decoration:none;letter-spacing:.02em;margin-right:auto}
+.logo b{color:var(--pink)}
+nav .links{display:flex;gap:20px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,.tile:focus-visible,summary:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+.pk{background:var(--pink);color:#fff}
+.pk:hover{background:#d80086}
+.gh{background:transparent;color:inherit;border:1.5px solid currentColor}
+.sm{min-height:44px;padding:0 18px;font-size:15px}
+.hero{background:var(--wine);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{font-size:18px;color:#f6d7e2;margin:20px 0 28px;max-width:34em}
+.hero h1 em{font-style:italic;color:var(--blush)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:#f6d7e2}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:middle}
+.sheet{background:#fff;color:#2a0019;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.sheet header b{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#eee;transition:transform .2s}
+.tile svg,.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .hrt{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.tile .hrt svg{width:14px;height:14px}
+.tile[aria-pressed=true]{outline:3px solid var(--pink);outline-offset:-3px}
+.tile[aria-pressed=true] .hrt{background:var(--pink)}
+.tile .cap{position:absolute;left:6px;bottom:5px;font-size:11px;color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f1d3dd}
+.total strong{font-family:"Libre Bodoni",serif;font-size:30px;white-space:nowrap}
+.total small{display:block;color:#6e4a5c;font-size:13px}
+.ex{font-size:13px;color:#6e4a5c;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--mut);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:2px solid var(--pink);padding-top:16px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:15px}
+.step .t{font-family:"Libre Bodoni",serif;font-size:34px;color:var(--pink);line-height:1;margin-bottom:10px}
+.soft{background:var(--soft)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:stretch}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px}
+.card.dark{background:var(--wine);color:#fff;border-color:var(--wine)}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--blush);color:var(--wine);padding:4px 12px;border-radius:999px}
+.price{font-family:"Libre Bodoni",serif;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
+.price small{font-family:Inter,sans-serif;font-size:16px;font-weight:500;opacity:.8}
+ul.ck{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+ul.ck li{padding-left:24px;position:relative}
+ul.ck li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--pink);border-bottom:2px solid var(--pink);transform:rotate(-45deg)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tier{border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tier.hot{border-color:var(--pink);background:rgba(245,0,152,.14)}
+.tier .n{font-size:14px;opacity:.85}
+.tier .v{font-family:"Libre Bodoni",serif;font-size:28px;white-space:nowrap}
+.tier .u{font-size:13px;opacity:.75;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.how div{border:1px solid var(--pink);background:color-mix(in srgb,var(--pink) 8%,transparent);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.how .v{font-family:"Libre Bodoni",serif;font-size:30px;white-space:nowrap}
+.how .u{font-size:13px;opacity:.8}
+.card .btn{margin-top:auto;align-self:flex-start}
+.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:24px}
+.cur button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--wine);color:#fff}
+.fine{font-size:13px;color:var(--mut);margin-top:16px}
+.cria{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);padding:12px;border-radius:16px}
+.feed svg,.feed img{display:block;width:100%;aspect-ratio:4/5;border-radius:4px;object-fit:cover}
+.feed .wk{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:2px 4px 6px}
+.cria ul.ck{font-size:16px;margin:22px 0 26px}
+.part{margin-top:22px;padding:16px 18px;border-left:3px solid var(--pink);background:var(--soft);font-size:15px;border-radius:0 10px 10px 0}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sty{position:relative;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;display:block}
+.sty svg,.sty img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sty div{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(30,0,18,.85))}
+.sty b{font-family:"Libre Bodoni",serif;font-size:24px;font-weight:500;display:block}
+.sty span{font-size:14px;opacity:.9}
+.sty:hover b{text-decoration:underline}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stat{font-family:"Libre Bodoni",serif;font-size:clamp(40px,5vw,60px);color:var(--pink);line-height:1}
+.trust p{color:var(--mut);font-size:15px;margin-top:6px}
+.proof{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{border:1px solid var(--line);border-radius:16px;padding:24px}
+.box h3{margin-bottom:10px}
+.box p{color:var(--mut);font-size:15px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px}
+.ba svg{width:100%;aspect-ratio:4/5;border-radius:8px;display:block}
+.ba .ar{font-size:22px;color:var(--pink)}
+.ba small{display:block;text-align:center;font-size:13px;color:var(--mut);margin-top:4px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;max-width:62ch}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.close{background:var(--pink);color:#fff;text-align:left;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center}
+.close .btn{background:#fff;color:var(--wine)}
+.close p{font-size:18px;margin-top:12px;color:#ffe3f0}
+footer{background:var(--wine);color:#f6d7e2;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .logo{color:#fff}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.eq{display:flex;flex-wrap:wrap;gap:6px 18px}
+.eq a{white-space:nowrap}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.fab svg{width:32px;height:32px}
+@media(prefers-reduced-motion:no-preference){.tile:active{transform:scale(.96)}.fab{animation:pop .5s ease-out 1s both}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}}
+@media(max-width:900px){.steps,.styles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.plans,.cria,.sec-head,.proof,.faq,.close{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.trust{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .tile:nth-child(n+10){display:none}.tiers{grid-template-columns:minmax(0,1fr)}.btn{white-space:normal;text-align:center}}
+</style>
+</head>
+<body>
+<div class="note">Versão de proposta para o Z. Nesta prévia o WhatsApp sorteia entre Gabriel, João e Renato. A fila em rodízio funciona no site publicado na Vercel.</div>
+
+<nav>
+  <a class="logo" href="#inicio">CHERRY <b>STUDIO</b></a>
+  <div class="links"><a href="#como">Como funciona</a><a href="#pacotes">Pacotes</a><a href="#criadoras">Para criadoras</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn pk sm wa" data-msg="Oi! Vim pelo site da Cherry e quero saber mais sobre os ensaios." href="#">Falar no WhatsApp</a>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div>
+    <h1>Seu próximo ensaio começa de casa. <em>Você só paga pelas fotos que amar.</em></h1>
+    <p class="lead">Criamos de 20 a 30 fotos hiper-realistas com o seu rosto, nos cenários que você sonha, sem estúdio. Você paga um sinal de R$ 100 para começarmos, recebe uma galeria privada e paga só pelas fotos que escolher.</p>
+    <div class="ctas">
+      <a class="btn pk wa" data-msg="Oi! Quero começar minha Seleção Cherry." href="#">Quero começar minha seleção</a>
+      <a class="btn gh" href="#pacotes">Ver pacotes</a>
+    </div>
+    <div class="facts"><span>100% online</span><span>Pronto em até 72 horas</span><span>Galeria privada</span><span>Brasil e Europa</span></div>
+  </div>
+  <div class="sheet" aria-label="Exemplo de galeria privada">
+    <header><b>Sua galeria Cherry</b><span>Toque nas fotos para escolher</span></header>
+    <div class="grid" id="grid"></div>
+    <div class="total">
+      <div><small id="cnt">Sinal + 4 fotos escolhidas</small><strong id="sum">R$ 280</strong></div>
+      <a class="btn pk sm wa" data-msg="Oi! Quero começar minha Seleção Cherry." href="#">Começar a minha</a>
+    </div>
+    <p class="ex">Exemplo ilustrativo: sinal de R$ 100 + R$ 45 por foto escolhida.</p>
+  </div>
+</header>
+
+<section class="band" id="como">
+  <div class="in">
+    <div class="sec-head"><h2>Mais simples do que parece.</h2><p>Nada de estúdio, deslocamento ou produção. Você manda as fotos pelo WhatsApp e a gente cuida do resto.</p></div>
+    <div class="steps">
+      <div class="step"><div class="t">1</div><b>Fale com a gente</b><p>Conte o que você quer: estilo, cenário, clima. Pode mandar prints de referência.</p></div>
+      <div class="step"><div class="t">2</div><b>Envie suas fotos</b><p>Algumas fotos nítidas do rosto e do corpo. Elas servem só para criar o seu ensaio.</p></div>
+      <div class="step"><div class="t">3</div><b>Receba sua galeria</b><p>Em até 72 horas você recebe um link privado com as fotos criadas para você.</p></div>
+      <div class="step"><div class="t">4</div><b>Escolha e pague</b><p>Fique só com as que amar. Quer algo sob medida? Siga para o Personalizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="pacotes">
+  <div class="in">
+    <div class="sec-head"><h2>Dois jeitos de criar o seu ensaio.</h2><p>Comece pela Seleção e pague só pelo que escolher, ou feche um ensaio feito do zero, do jeito que você imaginou.</p></div>
+    <div class="cur" role="group" aria-label="Moeda"><button id="brl" aria-pressed="true">Real (R$)</button><button id="eur" aria-pressed="false">Euro (€)</button></div>
+    <div class="plans">
+      <article class="card">
+        <span class="tag">Pague só pelo que escolher</span>
+        <h3>Seleção</h3>
+        <p style="color:var(--mut);font-size:15px">Você paga o sinal, nós produzimos o ensaio e você escolhe na galeria só as fotos que quiser.</p>
+        <div class="how"><div><span class="v" id="sinal">R$ 100</span><span class="u">de sinal para iniciar a produção</span></div><div><span class="v" id="pfoto">R$ 45</span><span class="u">por foto que você selecionar</span></div></div>
+        <p style="font-size:15px;opacity:.85">O valor das fotos vai se acumulando e pode ser convertido em um dos pacotes do Personalizado quando valer mais a pena.</p>
+        <ul class="ck"><li>20 a 30 fotos criadas para você</li><li>Galeria privada, só você acessa</li><li>Pronta em até 72 horas</li></ul>
+        <a class="btn pk wa" data-msg="Oi! Quero a Seleção Cherry." href="#">Quero a Seleção</a>
+      </article>
+      <article class="card dark">
+        <span class="tag">Sob medida</span>
+        <h3>Personalizado</h3>
+        <p style="opacity:.85;font-size:15px">Você escolhe cenários, looks e poses. Inclui uma rodada de recriação. Ensaios sensuais e de nu artístico só aqui, com a sua autorização.</p>
+        <p style="font-size:14px;font-weight:600">Pacotes:</p>
+        <div class="tiers" id="tiers"></div>
+        <ul class="ck"><li>Mais de 20 fotos: valor sob consulta</li><li>Prazo a combinar: depende do estilo, das referências e do nível de detalhe</li></ul>
+        <a class="btn pk wa" data-msg="Oi! Quero um ensaio Personalizado da Cherry." href="#">Montar meu ensaio</a>
+      </article>
+    </div>
+    <p class="fine" id="curnote">Valores em reais para clientes no Brasil.</p>
+  </div>
+</section>
+
+<section class="band" id="criadoras">
+  <div class="in cria">
+    <div class="feed" aria-hidden="true"><div class="wk"><span>Seu feed esta semana</span><span>9 posts novos</span></div><div id="feed" style="display:contents"></div></div>
+    <div>
+      <h2>Criadora de conteúdo? Conteúdo novo toda semana, sem produção.</h2>
+      <ul class="ck">
+        <li>Cenários que mudam a cada semana: praia, hotel, editorial, viagem</li>
+        <li>Seu rosto e seu corpo consistentes em todas as fotos</li>
+        <li>Formatos prontos para postar: feed 4:5 e story 9:16</li>
+        <li>Pacotes de 6, 12 ou 20 fotos para manter a frequência</li>
+      </ul>
+      <a class="btn pk wa" data-msg="Oi! Sou criadora de conteúdo e quero renovar meus conteúdos com a Cherry." href="#">Quero renovar meu conteúdo</a>
+      <p class="part"><b>Assessorias e parceiras:</b> a cada 5 clientes que fecham por sua indicação, você ganha 1 pacote. <a class="wa" data-msg="Oi! Quero ser parceira da Cherry Studio." href="#">Quero ser parceira</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="estilos">
+  <div class="in">
+    <div class="sec-head"><h2>Como você quer se ver?</h2><p>Toque num estilo e a conversa já começa com ele.</p></div>
+    <div class="styles" id="styles"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="trust">
+      <div><div class="stat">+500</div><p>clientes e modelos atendidas</p></div>
+      <div><div class="stat">+25</div><p>países com clientes Cherry</p></div>
+      <div><div class="stat">+2 anos</div><p>criando ensaios com foco em realismo</p></div>
+    </div>
+    <div class="proof">
+      <div class="box">
+        <h3>Da referência ao resultado.</h3>
+        <p>A foto que você manda, ao lado do ensaio que ela virou. Pele, cabelo, proporções e luz que fazem você acreditar na foto.</p>
+        <div class="ba" aria-hidden="true"><div id="b1"></div><span class="ar">→</span><div id="b2"></div></div>
+      </div>
+      <div class="box">
+        <h3>Suas fotos ficam com você.</h3>
+        <p>As fotos que você envia servem apenas para criar o seu ensaio. A galeria é privada, com link só seu, e nada vai para o nosso portfólio sem a sua autorização por escrito.</p>
+        <p style="margin-top:12px"><a href="https://cherrystudiooficial.site/privacidade.html">Leia a política de privacidade</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="duvidas">
+  <div class="in faq">
+    <h2>Dúvidas frequentes</h2>
+    <div>
+      <details open><summary>Como funciona o sinal da Seleção?</summary><p>Você paga R$ 100 (ou € 20 na Europa) para iniciarmos a produção. Depois, cada foto que você escolher na galeria custa R$ 45 (€ 10). O valor vai se acumulando e pode ser convertido em um dos pacotes do Personalizado.</p></details>
+      <details><summary>Quanto tempo demora?</summary><p>A galeria da Seleção fica pronta em até 72 horas. No Personalizado e nos pacotes, o prazo é combinado com você, porque depende do tipo de ensaio, das referências e do nível de detalhe.</p></details>
+      <details><summary>Vai parecer comigo?</summary><p>Esse é o nosso trabalho. Preservamos rosto, traços e proporções. No Personalizado você ainda tem uma rodada para pedir ajustes.</p></details>
+      <details><summary>Que fotos eu preciso mandar?</summary><p>Algumas fotos nítidas, com boa luz, mostrando o rosto de frente e de lado e o corpo inteiro. A equipe te orienta pelo WhatsApp.</p></details>
+      <details><summary>Atendem fora do Brasil?</summary><p>Sim. Atendemos clientes na Europa, com valores e pagamento em euros.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div><h2>Você escolhe como quer se ver. O resto é com a Cherry.</h2><p>Comece hoje pela Seleção e receba sua galeria em até 72 horas.</p></div>
+  <div><a class="btn wa" data-msg="Oi! Vim pelo site e quero criar meu ensaio Cherry." href="#">Criar meu ensaio agora</a></div>
+</section>
+
+<footer class="band">
+  <a class="logo" href="#inicio">CHERRY <b>STUDIO</b></a>
+  <a href="#como">Como funciona</a><a href="#pacotes">Pacotes</a><a href="#criadoras">Para criadoras</a>
+  <a href="https://cherrystudiooficial.site/privacidade.html">Privacidade</a>
+  <span>Já fala com alguém da equipe?</span><span class="eq" id="equipe"></span>
+  <span style="flex-basis:100%">© 2026 Cherry Studio. Sua identidade. Novas possibilidades.</span>
+</footer>
+
+<a class="fab wa" data-msg="Oi! Vim pelo site da Cherry e quero saber mais." href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.3 29l7.1-1.9c1.8 1 3.8 1.5 5.9 1.5 6.9 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.7 10.1 5 16 5s10.6 4.7 10.6 10.6S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+{
+// Rodízio de atendimento: cada nova cliente vai para o próximo diretor criativo (Gabriel → João → Renato → Gabriel...).
+// No site publicado na Vercel, os botões passam por /api/whatsapp, que guarda a fila e redireciona para o WhatsApp certo.
+// Fora do site (prévia), não existe /api: cada visitante é sorteada entre os três.
+const EQUIPE = [
+  {nome:"Gabriel", numero:"558899240675", show:"+55 88 9924-0675"},
+  {nome:"João", numero:"5514920098249", show:"+55 14 92009-8249"},
+  {nome:"Renato", numero:"5514991718187", show:"+55 14 99171-8187"}
+];
+const NO_SITE = /cherrystudiooficial\.site$|vercel\.app$|^localhost$/.test(location.hostname);
+const waUrl = (c, m) => "https://wa.me/" + c.numero + "?text=" + encodeURIComponent(m.replace(/^Oi!/, "Oi, " + c.nome + "!"));
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
+const sorteado = () => { const n = Number(lsGet("cherry_dc")); if (EQUIPE[n] && lsGet("cherry_dc") !== null) return EQUIPE[n]; const i = Math.floor(Math.random() * EQUIPE.length); lsSet("cherry_dc", String(i)); return EQUIPE[i]; };
+const setWa = () => document.querySelectorAll("a.wa").forEach(a => {
+  const msg = a.dataset.msg || "Oi! Vim pelo site da Cherry.";
+  const origem = (a.closest("[id]") || {}).id || "site";
+  a.href = NO_SITE ? "/api/whatsapp?origem=" + encodeURIComponent(origem) + "&msg=" + encodeURIComponent(msg) : waUrl(sorteado(), msg);
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.getElementById("equipe").innerHTML = EQUIPE.map(c => `<a href="${waUrl(c, "Oi! Já falo com você e quero continuar meu ensaio.")}" target="_blank" rel="noopener">${c.nome} ${c.show}</a>`).join("");
+
+const scenes = [
+  {n:"Paris", s:["#2b1b4a","#c26b8a"], g:"#3a2440", sk:"city"},
+  {n:"Praia", img:"praia", s:["#ffb37a","#5ab4d6"], g:"#e9c99a", sk:"sea"},
+  {n:"Editorial", s:["#f3e6ea","#d9b4c2"], g:"#c99aaa", sk:"studio"},
+  {n:"Escritório", img:"office", s:["#d7c2a8","#8a6a55"], g:"#5a4030", sk:"win"},
+  {n:"Hotel", s:["#4a1030","#b0406a"], g:"#2a0a1c", sk:"lamp"},
+  {n:"Pôr do sol", s:["#ff7a59","#ffd08a"], g:"#9a4a3a", sk:"sea"},
+  {n:"Studio", s:["#1b0b14","#5a2240"], g:"#1b0b14", sk:"studio"},
+  {n:"Viagem", s:["#9fd3e8","#f7f1e3"], g:"#d9c3a0", sk:"city"},
+  {n:"Noite", s:["#0e0820","#3a1a5a"], g:"#0e0820", sk:"lamp"},
+  {n:"Piscina", s:["#7fd0e0","#e8fbff"], g:"#3aa0c0", sk:"sea"},
+  {n:"Café", s:["#e8d2bc","#a3785a"], g:"#6a4a38", sk:"win"},
+  {n:"Conceitual", img:"coelho", s:["#F8C3D0","#F50098"], g:"#9a005f", sk:"studio"}
+];
+const extra = sk => sk==="sea" ? '<rect x="0" y="62" width="80" height="38" fill="#fff" opacity=".18"/>' :
+  sk==="city" ? '<path d="M0 70h8v-14h6v8h7v-20h5v20h9v-10h8v16h9v-24h4v24h10v-12h6v12h8v30H0z" fill="#000" opacity=".22"/>' :
+  sk==="win" ? '<rect x="8" y="10" width="26" height="40" fill="#fff" opacity=".22"/><rect x="20" y="10" width="2" height="40" fill="#000" opacity=".15"/>' :
+  sk==="lamp" ? '<circle cx="64" cy="22" r="14" fill="#ffd9a0" opacity=".35"/><circle cx="64" cy="22" r="5" fill="#ffe8c4" opacity=".8"/>' : '';
+let uid = 0;
+const art = (sc, pose, big) => { if(sc.img && big) return `<img src="img/${sc.img}.webp" alt="Ensaio ${sc.n}" loading="lazy" decoding="async">`; const id = "g" + (uid++); const x = 40 + (pose%3-1)*8; return `<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc.s[0]}"/><stop offset="1" stop-color="${sc.s[1]}"/></linearGradient></defs><rect width="80" height="100" fill="url(#${id})"/>${extra(sc.sk)}<g fill="${sc.g}"><ellipse cx="${x}" cy="40" rx="9" ry="11"/><path d="M${x-10} 33q10-16 20 0l2 18q-12-6-24 0z" opacity=".9"/><path d="M${x-22} 101q2-34 22-38q20 4 22 38z"/><path d="M${x-6} 50h12l-2 14h-8z"/></g><ellipse cx="${x-3}" cy="38" rx="3" ry="5" fill="#fff" opacity=".12"/></svg>`; };
+
+const picked = new Set([0,1,4,11]);
+const grid = document.getElementById("grid");
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+grid.innerHTML = scenes.map((s,i) => `<button class="tile" aria-pressed="${picked.has(i)}" data-i="${i}" aria-label="Foto ${s.n}">${art(s,i)}<span class="hrt" style="color:${picked.has(i)?'#fff':'#F50098'}">${heart}</span><span class="cap">${s.n}</span></button>`).join("");
+const upd = () => { const n = picked.size; document.getElementById("cnt").textContent = "Sinal + " + n + (n===1?" foto escolhida":" fotos escolhidas"); document.getElementById("sum").textContent = "R$ " + (100 + n*45).toLocaleString("pt-BR"); };
+grid.addEventListener("click", e => { const t = e.target.closest(".tile"); if(!t) return; const i = +t.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); const on = picked.has(i); t.setAttribute("aria-pressed", on); t.querySelector(".hrt").style.color = on ? "#fff" : "#F50098"; upd(); });
+upd();
+
+const tiers = [{n:"6 fotos", brl:550, eur:90},{n:"12 fotos", brl:960, eur:170, hot:1},{n:"20 fotos", brl:1500, eur:250}];
+const renderTiers = c => { document.getElementById("tiers").innerHTML = tiers.map(t => { const v = c==="eur" ? t.eur : t.brl; const sym = c==="eur" ? "€ " : "R$ "; const fmt = v.toLocaleString(c==="eur"?"pt-PT":"pt-BR"); const per = Math.round(v/parseInt(t.n)); return `<div class="tier${t.hot?" hot":""}"><span class="n">${t.n}${t.hot?" · mais pedido":""}</span><span class="v">${sym}${fmt}</span><span class="u">${sym}${per} por foto</span></div>`; }).join(""); };
+const setCur = c => {
+  document.getElementById("brl").setAttribute("aria-pressed", c==="brl");
+  document.getElementById("eur").setAttribute("aria-pressed", c==="eur");
+  renderTiers(c);
+  document.getElementById("sinal").textContent = c==="eur" ? "€ 20" : "R$ 100";
+  document.getElementById("pfoto").textContent = c==="eur" ? "€ 10" : "R$ 45";
+  document.getElementById("curnote").textContent = c==="eur" ? "Valores em euros para clientes na Europa." : "Valores em reais para clientes no Brasil.";
+};
+document.getElementById("brl").addEventListener("click", () => setCur("brl"));
+document.getElementById("eur").addEventListener("click", () => setCur("eur"));
+setCur("brl");
+
+document.getElementById("feed").innerHTML = [3,1,4,11,5,7,8,9,0].map((i,k) => art(scenes[i], k)).join("");
+
+const styles = [
+  {n:"Editorial", d:"Moda, escritório, atitude", i:3},
+  {n:"Sensual", d:"Conceitual, luz baixa, mistério", i:11},
+  {n:"Praia", d:"Sol, areia, verão", i:1},
+  {n:"Sua ideia", d:"Mande a referência", i:0}
+];
+document.getElementById("styles").innerHTML = styles.map(s => `<a class="sty wa" href="#" data-msg="Oi! Quero um ensaio no estilo ${s.n}.">${art(scenes[s.i], 1, true)}<div><b>${s.n}</b><span>${s.d}</span></div></a>`).join("");
+
+document.getElementById("b1").innerHTML = art({s:["#e8e2df","#cfc6c2"], g:"#8a7a74", sk:""}, 1) + "<small>Sua foto</small>";
+document.getElementById("b2").innerHTML = art(scenes[0], 1) + "<small>Seu ensaio</small>";
+setWa();
+}
+</script>
+</body>
+</html>
